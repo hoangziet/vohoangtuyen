@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Võ Hoàng Tuyên - Digital Marketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #08213d;
+      --navy-dark: #06182e;
+      --navy-soft: #0d2f55;
+      --blue: #295f99;
+      --cyan: #08bff6;
+      --cyan-soft: #5eeaff;
+      --white: #ffffff;
+      --muted: rgba(255, 255, 255, 0.68);
+      --card: rgba(255, 255, 255, 0.055);
+      --card-hover: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.11);
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Montserrat", Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 82% 4%, rgba(8, 191, 246, 0.18), transparent 30%),
+        radial-gradient(circle at 0% 100%, rgba(41, 95, 153, 0.34), transparent 34%),
+        linear-gradient(135deg, #06182e 0%, #08213d 50%, #06182e 100%);
+      color: var(--white);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 70% 10%, rgba(8, 191, 246, 0.14), transparent 32%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.045), transparent 36%);
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      right: -140px;
+      top: -140px;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      background: rgba(8, 191, 246, 0.2);
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font-family: "Montserrat", Arial, Helvetica, sans-serif;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 0;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      padding: 0;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      flex: 0 0 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 22px var(--cyan);
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(16px);
+    }
+
+    .tab-btn {
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 900;
+      transition: 0.25s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--navy);
+      background: var(--cyan);
+      box-shadow: 0 0 22px rgba(8, 191, 246, 0.38);
+    }
+
+    .page {
+      display: none;
+      padding: 12px 0 82px;
+      animation: fadeIn 0.45s ease both;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(8, 191, 246, 0.45);
+      background: var(--card-hover);
+      box-shadow: 0 0 35px rgba(8, 191, 246, 0.18);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      width: fit-content;
+      border: 1px solid rgba(8, 191, 246, 0.72);
+      border-radius: 999px;
+      background: rgba(8, 191, 246, 0.1);
+      color: var(--cyan-soft);
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      transition: 0.3s ease;
+    }
+
+    .pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 18px var(--cyan);
+    }
+
+    .pill:hover {
+      transform: translateY(-2px);
+      background: rgba(8, 191, 246, 0.19);
+      box-shadow: 0 0 24px rgba(8, 191, 246, 0.28);
+    }
+
+    .btn,
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 14px 28px;
+      color: rgba(255, 255, 255, 0.92);
+      background: transparent;
+      font-size: 15px;
+      font-weight: 900;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      border: 0;
+      color: #fff;
+      background: linear-gradient(90deg, var(--cyan), #2c82ff);
+      box-shadow: 0 16px 35px rgba(8, 191, 246, 0.22);
+    }
+
+    .btn:hover,
+    .link-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(8, 191, 246, 0.24);
+    }
+
+    .cyan {
+      color: var(--cyan-soft);
+      font-weight: 900;
+      text-shadow: 0 0 14px rgba(8, 191, 246, 0.45);
+    }
+
+    .cv-shell {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      overflow: hidden;
+    }
+
+    .cv-sidebar {
+      position: relative;
+      padding: 32px;
+      background: linear-gradient(180deg, #295f99 0%, #0a2a4d 48%, #06182e 100%);
+    }
+
+    .cv-sidebar::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 140px;
+      background: rgba(8, 191, 246, 0.08);
+      filter: blur(25px);
+    }
+
+    .avatar {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 4px solid rgba(255, 255, 255, 0.9);
+      border-radius: 30px;
+      background: #fff;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
+      transition: 0.28s ease;
+    }
+
+    .avatar:hover {
+      transform: scale(1.03);
+      border-color: var(--cyan-soft);
+      box-shadow: 0 0 38px rgba(8, 191, 246, 0.35);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center;
+      display: block;
+    }
+
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: inherit;
+      border: 1px dashed #cbd5e1;
+      background: #f7fbff;
+      color: var(--navy);
+      padding: 18px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.45;
+    }
+
+    .profile-title {
+      position: relative;
+      margin-top: 32px;
+      text-align: left;
+    }
+
+    .profile-title h1 {
+      margin: 20px 0 8px;
+      color: #fff;
+      font-size: 46px;
+      line-height: 0.96;
+      letter-spacing: -1px;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+    }
+
+    .info-list {
+      position: relative;
+      display: grid;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.075);
+      color: rgba(255, 255, 255, 0.86);
+      padding: 12px 14px;
+      font-size: 14px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
+      transition: 0.25s ease;
+      word-break: break-word;
+    }
+
+    .info-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(8, 191, 246, 0.35);
+      background: rgba(255, 255, 255, 0.11);
+      box-shadow: 0 0 20px rgba(8, 191, 246, 0.14);
+    }
+
+    .icon-box,
+    .portfolio-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      border: 1px solid rgba(8, 191, 246, 0.25);
+      background: rgba(8, 191, 246, 0.1);
+      color: var(--cyan-soft);
+      font-weight: 900;
+    }
+
+    .icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    .cv-main {
+      padding: 36px;
+    }
+
+    .quote-box {
+      border: 1px solid rgba(8, 191, 246, 0.15);
+      border-radius: 26px;
+      background: linear-gradient(90deg, rgba(8, 191, 246, 0.1), transparent);
+      padding: 26px;
+    }
+
+    .quote {
+      margin: 0;
+      color: #fff;
+      font-size: 23px;
+      font-style: italic;
+      font-weight: 900;
+      line-height: 1.45;
+      letter-spacing: -0.25px;
+    }
+
+    .desc {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 15px;
+      line-height: 1.8;
+      font-weight: 500;
+    }
+
+    .quote-box .desc {
+      margin-top: 16px;
+      max-width: 780px;
+      font-size: 16px;
+      line-height: 1.9;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .desc b.cyan,
+    .quote-box .desc b.cyan,
+    .portfolio-hero .desc b.cyan {
+      display: inline;
+      color: var(--cyan-soft);
+      font-weight: 900;
+      text-shadow: 0 0 16px rgba(8, 191, 246, 0.62);
+    }
+
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    .section-card {
+      padding: 24px;
+    }
+
+    .section-title-line {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-title-line h3 {
+      margin: 0;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .section-title-line span {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(8, 191, 246, 0.45), transparent);
+    }
+
+    .inner-card {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.035);
+      padding: 20px;
+      transition: 0.25s ease;
+    }
+
+    .inner-card + .inner-card {
+      margin-top: 16px;
+    }
+
+    .inner-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(8, 191, 246, 0.35);
+      background: rgba(8, 191, 246, 0.06);
+      box-shadow: 0 0 24px rgba(8, 191, 246, 0.14);
+    }
+
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .exp-top h4,
+    .inner-card h4 {
+      margin: 0;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .company {
+      margin: 6px 0 0;
+      color: rgba(210, 244, 255, 0.8);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .date-badge {
+      width: fit-content;
+      border: 1px solid rgba(8, 191, 246, 0.22);
+      border-radius: 999px;
+      background: rgba(8, 191, 246, 0.1);
+      color: var(--cyan-soft);
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .bullet-list {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bullet-list li {
+      display: flex;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 14px;
+      line-height: 1.58;
+    }
+
+    .bullet-list li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(8, 191, 246, 0.32);
+      border-radius: 999px;
+      background: rgba(8, 191, 246, 0.1);
+      color: #d7f7ff;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: 0.25s ease;
+    }
+
+    .skill-pill:hover {
+      transform: translateY(-2px);
+      border-color: rgba(8, 191, 246, 0.7);
+      background: rgba(8, 191, 246, 0.2);
+      box-shadow: 0 0 18px rgba(8, 191, 246, 0.25);
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      align-items: center;
+      gap: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.075);
+      padding: 14px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 14px;
+      line-height: 1.45;
+      transition: 0.25s ease;
+    }
+
+    .info-row + .info-row {
+      margin-top: 12px;
+    }
+
+    .info-row:hover {
+      background: rgba(8, 191, 246, 0.12);
+      box-shadow: 0 0 18px rgba(8, 191, 246, 0.14);
+    }
+
+    .info-row b {
+      color: var(--cyan-soft);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .info-row span {
+      color: rgba(255, 255, 255, 0.94);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .portfolio-hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 42px;
+      align-items: center;
+      padding-top: 26px;
+    }
+
+    .portfolio-hero h2 {
+      margin: 24px 0 18px;
+      color: #fff;
+      font-size: clamp(44px, 5.6vw, 60px);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -1.2px;
+    }
+
+    .portfolio-hero .quote {
+      max-width: 720px;
+      margin-top: 22px;
+    }
+
+    .portfolio-hero .desc {
+      max-width: 720px;
+      margin-top: 18px;
+      line-height: 1.9;
+    }
+
+    .stats-card {
+      position: relative;
+      justify-self: end;
+      width: 100%;
+      max-width: 430px;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .stats-card::before {
+      content: "";
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(8, 191, 246, 0.17);
+      filter: blur(36px);
+    }
+
+    .stats-heading {
+      position: relative;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .stats-heading p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .stats-heading h3 {
+      margin: 7px 0 0;
+      color: var(--cyan-soft);
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .stats-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .stat-box {
+      display: flex;
+      min-height: 104px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(8, 191, 246, 0.22);
+      border-radius: 16px;
+      background: rgba(8, 191, 246, 0.1);
+      padding: 10px 6px;
+      text-align: center;
+      transition: 0.25s ease;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-4px);
+      background: rgba(8, 191, 246, 0.18);
+      box-shadow: 0 0 22px rgba(8, 191, 246, 0.2);
+    }
+
+    .portfolio-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      font-size: 18px;
+      box-shadow: 0 0 18px rgba(8, 191, 246, 0.12);
+    }
+
+    .stat-box .portfolio-icon {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 6px;
+      border-radius: 11px;
+      font-size: 14px;
+    }
+
+    .stat-value {
+      margin: 0;
+      color: var(--cyan-soft);
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.35px;
+      white-space: nowrap;
+    }
+
+    .stat-label {
+      max-width: 92px;
+      margin: 6px 0 0;
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 7.5px;
+      font-weight: 900;
+      line-height: 1.22;
+      text-transform: uppercase;
+    }
+
+    .portfolio-section-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 26px;
+      align-items: stretch;
+    }
+
+    .task-grid .inner-card {
+      min-height: 176px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 22px;
+    }
+
+    .task-grid .portfolio-icon {
+      width: 42px;
+      height: 42px;
+      margin-bottom: 18px;
+    }
+
+    .task-grid .inner-card h4 {
+      min-height: 48px;
+      display: flex;
+      align-items: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .task-grid .inner-card .desc {
+      min-height: 72px;
+    }
+
+    .process-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .process-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 16px;
+      transition: 0.25s ease;
+    }
+
+    .process-row:hover {
+      border-color: rgba(8, 191, 246, 0.35);
+      background: rgba(8, 191, 246, 0.07);
+    }
+
+    .step {
+      display: block;
+      color: rgba(94, 234, 255, 0.78);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .process-row p {
+      margin: 4px 0 0;
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .section-title-center {
+      max-width: 760px;
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+
+    .section-title-center .eyebrow {
+      margin: 0 0 12px;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+    }
+
+    .section-title-center h2 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 900;
+      line-height: 1.08;
+    }
+
+    .section-title-center .desc {
+      max-width: 680px;
+      margin: 16px auto 0;
+    }
+
+    .measurement {
+      margin-top: 58px;
+    }
+
+    .measurement-card {
+      overflow: hidden;
+      border-color: rgba(8, 191, 246, 0.2);
+      background: rgba(18, 58, 98, 0.65);
+    }
+
+    .measurement-layout {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+    }
+
+    .slider-side {
+      position: relative;
+      display: flex;
+      min-height: 560px;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #3a79b5, #2d669d 44%, #174a76);
+      padding: 32px;
+    }
+
+    .slider-side::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 25% 20%, rgba(8, 191, 246, 0.28), transparent 34%), radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.13), transparent 30%);
+    }
+
+    .slider-circle-a,
+    .slider-circle-b {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+    }
+
+    .slider-circle-a {
+      left: 24px;
+      top: 24px;
+      width: 80px;
+      height: 80px;
+    }
+
+    .slider-circle-b {
+      right: 32px;
+      bottom: 32px;
+      width: 112px;
+      height: 112px;
+    }
+
+    .image-frame {
+      position: relative;
+      width: min(100%, 520px);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 28px;
+      background: #fff;
+      padding: 16px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.26);
+      transition: 0.28s ease;
+    }
+
+    .image-frame:hover {
+      transform: scale(1.015);
+      box-shadow: 0 0 42px rgba(8, 191, 246, 0.42);
+    }
+
+    .proof-square {
+      display: flex;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 22px;
+      background: #fff;
+      padding: 12px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.15);
+    }
+
+    .proof-square img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      object-fit: contain;
+    }
+
+    .proof-fallback {
+      display: none;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed #cbd5e1;
+      border-radius: 22px;
+      background: #f7fbff;
+      color: #08213d;
+      padding: 24px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.55;
+    }
+
+    .proof-fallback b {
+      font-size: 17px;
+    }
+
+    .caption {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      left: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      background: rgba(8, 33, 61, 0.9);
+      padding: 16px;
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(12px);
+    }
+
+    .caption-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .caption-count {
+      margin: 0 0 6px;
+      color: var(--cyan-soft);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .caption h4 {
+      margin: 0;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .caption p {
+      margin: 6px 0 0;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .arrow-row {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 10px;
+    }
+
+    .arrow-btn {
+      display: inline-flex;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      transition: 0.2s ease;
+    }
+
+    .arrow-btn:hover {
+      background: var(--cyan);
+      color: var(--navy);
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      z-index: 5;
+      display: flex;
+      transform: translateX(-50%);
+      gap: 9px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+      transition: 0.2s ease;
+    }
+
+    .dot.active {
+      width: 32px;
+      background: var(--cyan-soft);
+    }
+
+    .reason-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px;
+    }
+
+    .reason-title {
+      margin: 0;
+      color: #fff;
+      font-size: 25px;
+      font-style: italic;
+      font-weight: 900;
+      line-height: 1.45;
+    }
+
+    .reason-box {
+      margin-top: 26px;
+      border: 1px solid rgba(8, 191, 246, 0.25);
+      border-radius: 24px;
+      background: rgba(8, 191, 246, 0.08);
+      padding: 24px;
+      box-shadow: 0 0 24px rgba(8, 191, 246, 0.08);
+    }
+
+    .reason-box ul {
+      display: grid;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .reason-box li {
+      display: flex;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .reason-box li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      flex: 0 0 auto;
+      margin-top: 9px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    .report-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .report-card {
+      border: 1px solid rgba(8, 191, 246, 0.15);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.065);
+      padding: 16px;
+      transition: 0.25s ease;
+    }
+
+    .report-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(8, 191, 246, 0.45);
+      background: rgba(8, 191, 246, 0.09);
+      box-shadow: 0 0 20px rgba(8, 191, 246, 0.14);
+    }
+
+    .report-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .report-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .small-icon {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: rgba(8, 191, 246, 0.1);
+      color: var(--cyan-soft);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .report-name h4 {
+      margin: 0;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .tag {
+      border-radius: 999px;
+      background: rgba(8, 191, 246, 0.1);
+      color: var(--cyan-soft);
+      padding: 6px 10px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .report-card .desc {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .skill-section {
+      margin-top: 50px;
+    }
+
+    .skill-groups {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .skill-group-card {
+      padding: 24px;
+      text-align: center;
+    }
+
+    .skill-group-card h3 {
+      margin: 0;
+      color: var(--cyan-soft);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      color: rgba(255, 255, 255, 0.72);
+      padding: 12px 14px;
+      font-size: 14px;
+      transition: 0.25s ease;
+    }
+
+    .check-row:hover {
+      background: rgba(8, 191, 246, 0.08);
+    }
+
+    .check {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: rgba(8, 191, 246, 0.1);
+      color: var(--cyan-soft);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .cta-card {
+      margin-top: 50px;
+      padding: 36px;
+      text-align: center;
+    }
+
+    .cta-card h3 {
+      margin: 0;
+      color: #fff;
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .cta-card .desc {
+      max-width: 680px;
+      margin: 16px auto 0;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    @media (max-width: 1024px) {
+      .cv-shell,
+      .portfolio-hero,
+      .portfolio-section-grid,
+      .measurement-layout,
+      .cv-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-card {
+        justify-self: stretch;
+        max-width: none;
+      }
+
+      .profile-title,
+      .cv-sidebar {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .nav {
+        gap: 10px;
+      }
+
+      .brand-btn {
+        gap: 8px;
+        font-size: 12px;
+        letter-spacing: 0.1px;
+      }
+
+      .brand-dot {
+        width: 9px;
+        height: 9px;
+        flex-basis: 9px;
+      }
+
+      .tabs {
+        transform: scale(0.9);
+        transform-origin: right center;
+      }
+
+      .tab-btn {
+        padding: 9px 14px;
+        font-size: 12px;
+      }
+
+      .cv-sidebar,
+      .cv-main,
+      .reason-side {
+        padding: 24px;
+      }
+
+      .profile-title h1,
+      .portfolio-hero h2 {
+        font-size: 42px;
+      }
+
+      .quote {
+        font-size: 19px;
+      }
+
+      .quote-box .desc,
+      .portfolio-hero .desc {
+        font-size: 14px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .stat-box {
+        min-height: 98px;
+        padding: 8px 5px;
+      }
+
+      .stat-value {
+        font-size: 18px;
+      }
+
+      .stat-label {
+        max-width: 78px;
+        font-size: 6.8px;
+      }
+
+      .task-grid,
+      .skill-groups {
+        grid-template-columns: 1fr;
+      }
+
+      .slider-side {
+        min-height: auto;
+        padding: 20px;
+      }
+
+      .image-frame {
+        width: min(100%, 420px);
+        padding: 12px;
+      }
+
+      .caption {
+        position: static;
+        margin-top: 12px;
+      }
+
+      .caption-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .dots {
+        position: static;
+        transform: none;
+        justify-content: center;
+        margin-top: 14px;
+      }
+
+      .exp-top,
+      .report-top {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .tabs {
+        transform: none;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn,
+      .link-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="container">
+      <nav class="nav">
+        <button class="brand-btn" onclick="showPage('cv')" aria-label="Về trang CV">
+          <span class="brand-dot"></span>
+          <span>TUYÊN DIGITAL MARKETING</span>
+        </button>
+
+        <div class="tabs">
+          <button id="tab-cv" class="tab-btn active" onclick="showPage('cv')">CV</button>
+          <button id="tab-portfolio" class="tab-btn" onclick="showPage('portfolio')">Portfolio</button>
+        </div>
+      </nav>
+
+      <section id="page-cv" class="page active">
+        <div class="card cv-shell">
+          <aside class="cv-sidebar">
+            <div class="avatar">
+              <img src="data:image/jpeg;base64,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" alt="Võ Hoàng Tuyên" onerror="this.outerHTML='<div class=&quot;img-fallback&quot;>Đặt ảnh đại diện vào<br>public/images/profile.png</div>'" />
+            </div>
+
+            <div class="profile-title">
+              <span class="pill">Ads Performance</span>
+              <h1>VÕ HOÀNG <span class="cyan">TUYÊN</span></h1>
+              <p class="subtitle">Digital Marketing</p>
+            </div>
+
+            <div class="info-list">
+              <div class="info-item"><span class="icon-box">✉</span><span>vhtuyen292@gmail.com</span></div>
+              <div class="info-item"><span class="icon-box">☎</span><span>0898 187 873</span></div>
+              <div class="info-item"><span class="icon-box">⌖</span><span>Quận 12, TP.HCM</span></div>
+              <div class="info-item"><span class="icon-box">▣</span><span>Ads Performance</span></div>
+            </div>
+          </aside>
+
+          <section class="cv-main">
+            <div class="quote-box">
+              <p class="quote">“Chạy ADS không phải là đốt tiền, mà là đầu tư cho sự tăng trưởng.”</p>
+              <p class="desc">Một <b class="cyan">Ads Performance</b> chịu trách nhiệm tối ưu dòng tiền và chuyển đổi nhấp chuột thành doanh thu. <b class="cyan">Sau 1 năm thực chiến</b>, tôi tự tin mang đến giải pháp làm chủ đa nền tảng quảng cáo, giúp thương hiệu bứt phá bằng <b class="cyan">chiến lược tổng thể hiệu quả.</b></p>
+            </div>
+
+            <div class="cv-grid">
+              <div class="card section-card">
+                <div class="section-title-line"><h3>Kinh nghiệm</h3><span></span></div>
+                <article class="inner-card">
+                  <div class="exp-top">
+                    <div>
+                      <h4>Ads Performance</h4>
+                      <p class="company">Công Ty TNHH XTM Sài Gòn Cửa</p>
+                    </div>
+                    <span class="date-badge">07/2025 - Nay</span>
+                  </div>
+                  <ul class="bullet-list">
+                    <li>Triển khai và tối ưu chiến dịch Facebook Ads cho nhiều mục tiêu chuyển đổi khác nhau.</li>
+                    <li>Quản lý ngân sách quảng cáo từ 50 - 100 triệu/tháng.</li>
+                    <li>Phân tích dữ liệu quảng cáo như CPC, CTR, ROAS để tối ưu hiệu suất.</li>
+                    <li>Phối hợp với đội ngũ kinh doanh nhằm tối ưu tỷ lệ chuyển đổi khách hàng.</li>
+                    <li>Xây dựng kế hoạch nội dung và chuẩn bị tài nguyên quảng cáo.</li>
+                  </ul>
+                </article>
+
+                <article class="inner-card">
+                  <div class="exp-top">
+                    <div>
+                      <h4>Content Marketing</h4>
+                      <p class="company">Công Ty TNHH Thương Mại Dịch Vụ SP Trí Việt</p>
+                    </div>
+                    <span class="date-badge">01/2025 - 07/2025</span>
+                  </div>
+                  <ul class="bullet-list">
+                    <li>Quản lý và xây dựng nội dung cho hơn 25 fanpage doanh nghiệp.</li>
+                    <li>Triển khai chiến dịch tăng nhận diện và tối ưu chuyển đổi khách hàng.</li>
+                    <li>Phối hợp sản xuất nội dung quảng bá cho nhiều ngành hàng khác nhau.</li>
+                    <li>Phát triển kỹ năng quản lý công việc và tư duy sáng tạo nội dung.</li>
+                  </ul>
+                </article>
+              </div>
+
+              <div class="stack">
+                <div class="card section-card">
+                  <div class="section-title-line"><h3>Kỹ năng</h3><span></span></div>
+                  <div class="skills">
+                    <span class="skill-pill">Facebook Ads</span>
+                    <span class="skill-pill">Google Ads</span>
+                    <span class="skill-pill">Landing Page</span>
+                    <span class="skill-pill">CPC / CTR / ROAS</span>
+                    <span class="skill-pill">Content Marketing</span>
+                    <span class="skill-pill">Canva & Edit Video</span>
+                    <span class="skill-pill">Tư duy chiến lược</span>
+                    <span class="skill-pill">Tối ưu chuyển đổi</span>
+                  </div>
+                </div>
+
+                <div class="card section-card">
+                  <div class="section-title-line"><h3>Học vấn</h3><span></span></div>
+                  <div class="info-row"><b>Trường</b><span>Cao Đẳng FPT<br>Polytechnic</span></div>
+                  <div class="info-row"><b>Ngành</b><span>Digital Marketing</span></div>
+                  <div class="info-row"><b>Thời gian</b><span>2023 - 2025</span></div>
+                  <div class="info-row"><b>GPA</b><span>3.38</span></div>
+                </div>
+
+                <div class="card section-card">
+                  <div class="section-title-line"><h3>Chứng nhận</h3><span></span></div>
+                  <div class="info-item"><span class="icon-box">✓</span><span>Thực hành xây dựng nội dung Facebook và Facebook Ads</span></div>
+                  <div class="info-item" style="margin-top: 12px;"><span class="icon-box">✓</span><span>Xây dựng chiến dịch thực tiễn cho doanh nghiệp</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" onclick="showPage('portfolio')">Xem Portfolio <span style="margin-left: 6px;">›</span></button>
+              <a class="link-btn" href="https://zalo.me/0898187873" target="_blank" rel="noreferrer">Hợp Tác Cùng Tuyên</a>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="page-portfolio" class="page">
+        <div class="portfolio-hero">
+          <div>
+            <span class="pill">Portfolio Ads Performance</span>
+            <h2>VÕ HOÀNG <span class="cyan">TUYÊN</span></h2>
+            <p class="quote">“Chạy ADS không phải là đốt tiền, mà là đầu tư cho sự tăng trưởng.”</p>
+            <p class="desc">Một <b class="cyan">Ads Performance</b> chịu trách nhiệm tối ưu dòng tiền và chuyển đổi nhấp chuột thành doanh thu. <b class="cyan">Sau 1 năm thực chiến</b>, tôi tự tin mang đến giải pháp làm chủ đa nền tảng quảng cáo, giúp thương hiệu bứt phá bằng <b class="cyan">chiến lược tổng thể hiệu quả.</b></p>
+            <div class="actions">
+              <a class="link-btn btn-primary" href="https://zalo.me/0898187873" target="_blank" rel="noreferrer">Kết nối ngay</a>
+              <button class="btn" onclick="showPage('cv')">Quay lại CV</button>
+            </div>
+          </div>
+
+          <div class="card stats-card">
+            <div class="stats-heading">
+              <p>Thành tựu</p>
+              <h3>Đạt được</h3>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="portfolio-icon">▣</span>
+                <p class="stat-value">500TR +</p>
+                <p class="stat-label">Ngân sách Ads đã chi tiêu</p>
+              </div>
+              <div class="stat-box">
+                <span class="portfolio-icon">↗</span>
+                <p class="stat-value">100%</p>
+                <p class="stat-label">KPI đạt được</p>
+              </div>
+              <div class="stat-box">
+                <span class="portfolio-icon">◎</span>
+                <p class="stat-value">4.0</p>
+                <p class="stat-label">Chỉ số ROAS trung bình</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-section-grid">
+          <div class="card section-card">
+            <div class="section-title-line"><h3>Kinh nghiệm thực chiến</h3><span></span></div>
+            <div class="exp-top">
+              <div>
+                <h4>CÔNG TY TNHH SXTM SÀI GÒN CỬA</h4>
+                <p class="company cyan">ADS PERFORMANCE</p>
+              </div>
+              <span class="date-badge">01/2025 - Hiện tại</span>
+            </div>
+
+            <div class="task-grid">
+              <article class="inner-card"><span class="portfolio-icon">◈</span><h4>Thiết lập đo lường Tracking</h4><p class="desc">Cài đặt GTM, Pixel, Conversion API và kiểm soát dữ liệu chuyển đổi.</p></article>
+              <article class="inner-card"><span class="portfolio-icon">◉</span><h4>Vận hành đa kênh</h4><p class="desc">Triển khai Facebook, Google, TikTok và tối ưu theo từng giai đoạn phễu.</p></article>
+              <article class="inner-card"><span class="portfolio-icon">↗</span><h4>Tối ưu hóa lợi nhuận</h4><p class="desc">Theo dõi CPA, ROAS và phân bổ ngân sách theo hiệu quả thực tế.</p></article>
+              <article class="inner-card"><span class="portfolio-icon">✦</span><h4>Phối hợp đội ngũ</h4><p class="desc">Làm việc với team Content/Design để định hướng hình ảnh chuẩn Performance.</p></article>
+            </div>
+          </div>
+
+          <div class="card section-card">
+            <div class="section-title-line"><h3>Quy trình triển khai</h3><span></span></div>
+            <div class="process-list">
+              <div class="process-row"><span class="portfolio-icon">⌕</span><div><span class="step">Bước 01</span><p>Audit dữ liệu</p></div></div>
+              <div class="process-row"><span class="portfolio-icon">✎</span><div><span class="step">Bước 02</span><p>Lập chiến lược</p></div></div>
+              <div class="process-row"><span class="portfolio-icon">▦</span><div><span class="step">Bước 03</span><p>Triển khai đa kênh</p></div></div>
+              <div class="process-row"><span class="portfolio-icon">↗</span><div><span class="step">Bước 04</span><p>Tối ưu hiệu suất</p></div></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="measurement">
+          <div class="section-title-center">
+            <p class="eyebrow">Minh chứng năng lực</p>
+            <h2>Báo cáo đo lường</h2>
+            <p class="desc">Phần này thể hiện năng lực theo dõi số liệu, quản lý camp và đọc dữ liệu thực tế sau khi triển khai quảng cáo.</p>
+          </div>
+
+          <div class="card measurement-card">
+            <div class="measurement-layout">
+              <div class="slider-side">
+                <div class="slider-circle-a"></div>
+                <div class="slider-circle-b"></div>
+                <div class="image-frame">
+                  <div id="proofSquare" class="proof-square">
+                    <img id="proofImg" src="./proofs/bao-cao-ads-sai-gon-cua.jpg" alt="Bảng báo cáo Ads theo ngày" onerror="showImageFallback()" />
+                  </div>
+                  <div id="proofFallback" class="proof-fallback">
+                    <div>
+                      <b>Chưa tìm thấy ảnh</b><br />
+                      Đặt ảnh vào <span class="cyan">public/proofs/</span><br />
+                      <span style="font-size: 11px; color: #64748b;">bao-cao-ads-sai-gon-cua.jpg · quan-ly-camp.jpg · do-luong-pancake.jpg</span>
+                    </div>
+                  </div>
+                  <div class="caption">
+                    <div class="caption-inner">
+                      <div>
+                        <p id="slideCount" class="caption-count">01 / 03</p>
+                        <h4 id="slideTitle">Bảng báo cáo Ads theo ngày</h4>
+                        <p id="slideDesc">Theo dõi ngân sách, tiếp cận, view, inbox/comment và chi phí chuyển đổi mỗi ngày.</p>
+                      </div>
+                      <div class="arrow-row">
+                        <button class="arrow-btn" onclick="prevSlide()" aria-label="Ảnh trước">‹</button>
+                        <button class="arrow-btn" onclick="nextSlide()" aria-label="Ảnh sau">›</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dots">
+                  <button id="dot0" class="dot active" onclick="setSlide(0)" aria-label="Ảnh 1"></button>
+                  <button id="dot1" class="dot" onclick="setSlide(1)" aria-label="Ảnh 2"></button>
+                  <button id="dot2" class="dot" onclick="setSlide(2)" aria-label="Ảnh 3"></button>
+                </div>
+              </div>
+
+              <div class="reason-side">
+                <p class="reason-title">“Tại sao phải báo cáo chỉ số quảng cáo theo ngày?”</p>
+                <div class="reason-box">
+                  <ul>
+                    <li>Kiểm soát dòng tiền mỗi ngày.</li>
+                    <li>Xử lý kịp thời khi camp gặp vấn đề.</li>
+                    <li>Làm quen ngân sách nhỏ trước khi scale lớn.</li>
+                  </ul>
+                </div>
+
+                <div class="report-list">
+                  <article class="report-card">
+                    <div class="report-top"><div class="report-name"><span class="small-icon">▤</span><h4>Báo cáo Ads theo ngày</h4></div><span class="tag">Daily Report</span></div>
+                    <p class="desc">Theo dõi ngân sách, lượt chuyển đổi, chi phí trên mỗi kết quả và hiệu quả từng chiến dịch theo ngày.</p>
+                  </article>
+                  <article class="report-card">
+                    <div class="report-top"><div class="report-name"><span class="small-icon">◉</span><h4>Quản lý Camp</h4></div><span class="tag">Campaign Control</span></div>
+                    <p class="desc">Kiểm tra tình trạng camp, phát hiện bất thường chi phí và điều chỉnh ngân sách khi hiệu suất thay đổi.</p>
+                  </article>
+                  <article class="report-card">
+                    <div class="report-top"><div class="report-name"><span class="small-icon">◎</span><h4>Đo lường Pancake</h4></div><span class="tag">Sales Tracking</span></div>
+                    <p class="desc">Đối chiếu số liệu tin nhắn, đơn hàng, doanh thu và hiệu quả chuyển đổi sau quảng cáo.</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="skill-section">
+          <div class="section-title-center">
+            <p class="eyebrow">Năng lực</p>
+            <h2>Kỹ năng bản thân</h2>
+            <p class="desc">Các nhóm kỹ năng hỗ trợ trực tiếp cho quá trình chạy quảng cáo, tracking, tối ưu nội dung và tăng trưởng hiệu suất.</p>
+          </div>
+
+          <div class="skill-groups">
+            <div class="card skill-group-card"><h3>Chuyên môn</h3><div class="check-list"><div class="check-row"><span class="check">✓</span>Làm chủ ADS đa nền tảng</div><div class="check-row"><span class="check">✓</span>Kỹ thuật Tracking chuyên sâu</div><div class="check-row"><span class="check">✓</span>Tối ưu hóa dữ liệu Data</div></div></div>
+            <div class="card skill-group-card"><h3>Hỗ trợ</h3><div class="check-list"><div class="check-row"><span class="check">✓</span>Thiết kế cơ bản Canva</div><div class="check-row"><span class="check">✓</span>Edit video cơ bản CapCut</div><div class="check-row"><span class="check">✓</span>Performance SEO & Content</div></div></div>
+            <div class="card skill-group-card"><h3>Kỹ năng mềm</h3><div class="check-list"><div class="check-row"><span class="check">✓</span>Tư duy chiến lược tổng thể</div><div class="check-row"><span class="check">✓</span>Quản lý công việc thực chiến</div><div class="check-row"><span class="check">✓</span>Giải quyết vấn đề nhanh</div></div></div>
+          </div>
+        </section>
+
+        <div class="card cta-card">
+          <h3>Bạn muốn tăng trưởng bằng quảng cáo?</h3>
+          <p class="desc">Tôi có thể đồng hành trong việc audit tài khoản, thiết lập tracking, triển khai chiến dịch và tối ưu hiệu suất theo mục tiêu kinh doanh.</p>
+          <a href="https://zalo.me/0898187873" target="_blank" rel="noreferrer" class="link-btn btn-primary" style="margin-top: 26px;">Hợp tác cùng Tuyên</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const slides = [
+      {
+        src: "./proofs/bao-cao-ads-sai-gon-cua.jpg",
+        title: "Bảng báo cáo Ads theo ngày",
+        desc: "Theo dõi ngân sách, tiếp cận, view, inbox/comment và chi phí chuyển đổi mỗi ngày."
+      },
+      {
+        src: "./proofs/quan-ly-camp.jpg",
+        title: "Quản lý Camp",
+        desc: "Kiểm tra từng chiến dịch, trạng thái bật/tắt và chi phí trên mỗi kết quả."
+      },
+      {
+        src: "./proofs/do-luong-pancake.jpg",
+        title: "Đo lường số liệu theo Pancake",
+        desc: "Đối chiếu tin nhắn, khách mới, số điện thoại mới và dữ liệu chăm sóc khách hàng."
+      }
+    ];
+
+    let activeSlide = 0;
+
+    function showPage(page) {
+      const isCV = page === "cv";
+      document.getElementById("page-cv").classList.toggle("active", isCV);
+      document.getElementById("page-portfolio").classList.toggle("active", !isCV);
+      document.getElementById("tab-cv").classList.toggle("active", isCV);
+      document.getElementById("tab-portfolio").classList.toggle("active", !isCV);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setSlide(index) {
+      activeSlide = index;
+      const slide = slides[activeSlide];
+      const img = document.getElementById("proofImg");
+      const proofSquare = document.getElementById("proofSquare");
+      const fallback = document.getElementById("proofFallback");
+
+      proofSquare.style.display = "flex";
+      fallback.style.display = "none";
+      img.style.display = "block";
+      img.src = slide.src;
+      img.alt = slide.title;
+
+      document.getElementById("slideCount").textContent = `0${activeSlide + 1} / 03`;
+      document.getElementById("slideTitle").textContent = slide.title;
+      document.getElementById("slideDesc").textContent = slide.desc;
+
+      for (let i = 0; i < slides.length; i++) {
+        document.getElementById(`dot${i}`).classList.toggle("active", i === activeSlide);
+      }
+    }
+
+    function prevSlide() {
+      setSlide(activeSlide === 0 ? slides.length - 1 : activeSlide - 1);
+    }
+
+    function nextSlide() {
+      setSlide(activeSlide === slides.length - 1 ? 0 : activeSlide + 1);
+    }
+
+    function showImageFallback() {
+      document.getElementById("proofSquare").style.display = "none";
+      document.getElementById("proofFallback").style.display = "flex";
+    }
+
+    console.assert(slides.length === 3, "Cần có đúng 3 ảnh minh chứng.");
+    console.assert(slides[0].src === "./proofs/bao-cao-ads-sai-gon-cua.jpg", "Ảnh 1 phải là bao-cao-ads-sai-gon-cua.jpg");
+    console.assert(slides[1].src === "./proofs/quan-ly-camp.jpg", "Ảnh 2 phải là quan-ly-camp.jpg");
+    console.assert(slides[2].src === "./proofs/do-luong-pancake.jpg", "Ảnh 3 phải là do-luong-pancake.jpg");
+    console.assert(document.querySelectorAll(".stat-box").length === 3, "Cần có 3 ô thành tựu.");
+    console.assert(document.querySelectorAll(".task-grid .inner-card").length === 4, "Cần có 4 ô kinh nghiệm thực chiến.");
+  </script>
+</body>
+</html>
